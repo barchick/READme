@@ -1,0 +1,45 @@
+{
+  "name": "opium-max",
+  "version": "1.0.0",
+  "description": "Монохромный стеклянный музыкальный плеер для Windows 10",
+  "main": "main.cjs",
+  "author": "Local app",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^34.3.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "local.opium.max",
+    "productName": "Opium Max",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "main.cjs",
+      "package.json",
+      "opium-symbol.png"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "artifactName": "Opium-Max-${version}-${arch}-setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "Opium-Max-${version}-${arch}-portable.${ext}"
+    }
+  }
+}
